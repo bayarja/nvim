@@ -77,7 +77,7 @@ opt.conceallevel = 0       -- Markdown нууцлагдсан текстийг �
 opt.formatoptions = "jcroqlnt"  -- форматлах горим 
 
 -- Статус мөр болон Popup
-opt.laststatus = 0        -- статус мөр харуулах эсэх (0=хаах)
+opt.laststatus = 3        -- дэлхийн (global) статус мөр — lualine ашиглана
 opt.pumblend = 10         -- popup-ийн тунгалаг байдал
 opt.pumheight = 20        -- popup-ийн хамгийн их урт
 
@@ -94,6 +94,17 @@ vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,
 vim.api.nvim_create_autocmd({ "BufEnter" }, {
   pattern = { "*" },
   command = "normal zx"      -- бүх хавчилсан хэсгийг цэвэрлэх
+})
+
+-- Terminal buffer-ийн cosmetic тохиргоо (line num, signcolumn нуух).
+-- Snacks-ийн terminal window management өөрөө cursor-follow-ыг зохицуулна.
+vim.api.nvim_create_autocmd("TermOpen", {
+  pattern = "*",
+  callback = function()
+    vim.opt_local.number = false
+    vim.opt_local.relativenumber = false
+    vim.opt_local.signcolumn = "no"
+  end,
 })
 
 -- Цонх хуваах тохиргоо

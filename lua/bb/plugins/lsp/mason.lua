@@ -36,6 +36,7 @@ return {
 				"graphql", -- GraphQL-д зориулсан LSP сервер
 				"emmet_ls", -- Emmet (HTML, CSS-д хурдан бичихэд туслах) LSP сервер
 				"rust_analyzer", -- Rust-д зориулсан LSP сервер
+				"ts_ls", -- TypeScript/JavaScript-д зориулсан LSP сервер
 			},
 		})
 
@@ -68,7 +69,7 @@ return {
 		-- 		typescript = { { "eslint_d", "eslint", "prettierd", "prettier" } },
 		-- 		typescriptreact = { { "eslint_d", "eslint", "prettierd", "prettier" } },
 		-- 		css = { { "stylelint" } },
-		-- 		go = { { "goimports", "golines", "", "prettier" } },
+		-- 		go = { "goimports", "gofumpt" },
 		-- 		proto = { { "buf" } },
 		-- 		sql = { { "sql_formatter" } },
 		-- 		["*"] = { "injected" },
@@ -82,10 +83,5 @@ return {
 		-- 	},
 		-- })
 
-		-- tsserver-ийг тусад нь суулгах
-		local mason_registry = require("mason-registry")
-		if not mason_registry.is_installed("typescript-language-server") then
-			mason_registry.get_package("typescript-language-server"):install()
-		end
 	end,
 }

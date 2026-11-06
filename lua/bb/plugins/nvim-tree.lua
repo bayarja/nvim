@@ -70,6 +70,8 @@ return {
 				indent_markers = {
 					enable = true,
 				},
+				-- VS Code Explorer-ийн шиг: өөрчлөгдсөн/нэмэгдсэн файлын нэрийг өнгөөр тодруулна
+				highlight_git = "all",
 				icons = {
 					glyphs = {
 						folder = {

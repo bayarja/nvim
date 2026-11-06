@@ -5,7 +5,7 @@ return {
   opts = {
     options = {
       mode = "tabs",
-      separator__style="slant",
+      separator_style = "slant",
     },
   },
 }

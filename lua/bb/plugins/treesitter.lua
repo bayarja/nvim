@@ -9,6 +9,10 @@ return {
     -- import nvim-treesitter plugin
     local treesitter = require("nvim-treesitter.configs")
 
+    -- nvim-ts-autotag v2+ өөрийн setup шаардана (treesitter.setup дотор `autotag`
+    -- утга нь хуучирсан).
+    require("nvim-ts-autotag").setup()
+
     -- configure treesitter
     treesitter.setup({ -- enable syntax highlighting
       highlight = {
@@ -16,15 +20,6 @@ return {
       },
       -- enable indentation
       indent = { enable = true },
-      -- enable autotagging (w/ nvim-ts-autotag plugin)
-      autotag = {
-        enable = true,
-      },
-
-      context_commentstring = {
-        enable = true,
-        enable_autocmd = false,
-      },
       -- ensure these language parsers are installed
       ensure_installed = {
         "json",
@@ -46,6 +41,7 @@ return {
         "gitignore",
         "query",
         "c",
+        "comment",
       },
       incremental_selection = {
         enable = true,

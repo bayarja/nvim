@@ -2,7 +2,7 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim" -- lazy.nvim-ийн хавтасны замыг тодорхойлох (ихэвчлэн ~/.local/share/nvim/lazy/lazy.nvim)
 
 -- lazy.nvim хавтас байгаа эсэхийг шалгах
-if not vim.loop.fs_stat(lazypath) then -- Хэрвээ lazy.nvim хавтас байхгүй бол
+if not vim.uv.fs_stat(lazypath) then -- Хэрвээ lazy.nvim хавтас байхгүй бол
   vim.fn.system({ -- Git командыг ашиглан lazy.nvim-ийг татаж суулгана
     "git",
     "clone",

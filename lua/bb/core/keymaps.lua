@@ -20,6 +20,15 @@ keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Цонхыг хэвтээгэ�
 keymap.set("n", "<leader>se", "<C-w>=", { desc = "Хуваасан цонхнуудыг тэнцүү хэмжээтэй болгох" }) -- <leader>se (, + se) дарж хуваасан цонхнуудыг тэнцүү болгох
 keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Одоогийн хуваалтыг хаах" }) -- <leader>sx (, + sx) дарж одоогийн хуваалтыг хаах
 
+-- Цонхны хэмжээг өөрчлөх (leader+s дараа тэмдэгт — split management-тай ижил pattern)
+keymap.set("n", "<leader>s>", "<cmd>vertical resize +5<CR>", { desc = "Цонх өргөсгөх" })
+keymap.set("n", "<leader>s<", "<cmd>vertical resize -5<CR>", { desc = "Цонх нарийсгах" })
+keymap.set("n", "<leader>s+", "<cmd>resize +3<CR>",           { desc = "Цонх өндөрсгөх" })
+keymap.set("n", "<leader>s-", "<cmd>resize -3<CR>",           { desc = "Цонх богиносгох" })
+-- Terminal mode-д ямар ч resize keymap нэмэхгүй — leader (`,`) нь Claude-д бичдэг comma,
+-- <C-w> нь Claude-ийн "delete word" гэх мэт shell shortcut. Terminal-ээс resize хийхийн
+-- тулд эхлээд <C-\><C-n> дараад <leader>s>/<< гэх мэт normal mode keymap ашиглана.
+
 -- Табын удирдлага
 keymap.set("n", "<leader>to", "<cmd>tabnew<CR>", { desc = "Шинэ таб нээх" }) -- <leader>to (, + to) дарж шинэ таб нээх
 keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Одоогийн табыг хаах" }) -- <leader>tx (, + tx) дарж одоогийн табыг хаах
